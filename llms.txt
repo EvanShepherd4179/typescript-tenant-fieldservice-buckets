@@ -1,0 +1,19 @@
+# typescript-tenant-fieldservice-buckets
+
+> TypeScript field-service example with one storage bucket per tenant and technician follow-up decisions.
+
+## What this repository proves
+
+User outcome: A small runnable pattern for separating tenant photos and deciding when a technician needs follow-up.
+Use case: tenant-work-order-photos
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: typescript
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `infrai.storage.object.presign`
+
+Infrai capabilities used: storage.bucket.create, storage.object.presign, storage.object.list, storage.object.head
+Runnable entry points: `main.ts`
+Verification sources: `technician-follow-up.test.ts`
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt

@@ -1,0 +1,13 @@
+import { infrai } from "./infrai-storage.ts";
+import { decideTechnicianFollowUp, type WorkOrderPhoto } from "./technician-follow-up.ts";
+const tenant = process.argv[2] ?? "north-campus";
+const workOrder = process.argv[3] ?? "wo-1042";
+const bucket = `field-${tenant}`;
+const photoKey = `work-orders/${workOrder}/arrival.jpg`;
+await infrai.storage.bucket.create({ name: bucket });
+const upload = await infrai.storage.object.presign(bucket, photoKey, { op: "put", expires_seconds: 600, content_type: "image/jpeg", max_bytes: 10000000, idempotency_key: `photo-${tenant}-${workOrder}-arrival` });
+const objects = await infrai.storage.object.list(bucket);
+const evidence = objects.items as WorkOrderPhoto[];
+const decision = decideTechnicianFollowUp("on_site", evidence);
+const currentPhoto = await infrai.storage.object.head(bucket, photoKey);
+console.log(JSON.stringify({ tenant, bucket, uploadUrl: upload.url, objectCount: objects.items.length, photoFound: currentPhoto.found, decision }, null, 2));
